@@ -2,15 +2,23 @@
     'use strict';
 
     const STORAGE_KEY = 'tnua-consent';
-    const CONSENT_VERSION = '2026-07-24';
+    const CONSENT_VERSION = '2026-11-29';
     const GA_ID = 'G-T91GMBJ81G';
-    const MOTION_KEY = 'tnua-motion-paused';
+    const GA_DISABLE_KEY = 'ga-disable-' + GA_ID;
+    const ANALYTICS_COOKIES = new Set(['_ga', '_gid', '_gat', '__hstc', 'hubspotutk', '__hssc', '__hssrc']);
     const SITE_ROOT = new URL('../', document.currentScript.src);
+    const consentStorage = getConsentStorage();
     let analyticsLoaded = false;
+    let consent = readConsent();
 
     function siteUrl(path) {
         return new URL(path.replace(/^\//, ''), SITE_ROOT).href;
     }
+
+    // Set both trackers' initial state before the HubSpot loader can run.
+    window[GA_DISABLE_KEY] = consent?.analytics !== true;
+    window.disableHubSpotCookieBanner = true;
+    setHubSpotTracking(consent?.analytics === true);
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -24,19 +32,35 @@
         wait_for_update: 500
     });
 
-    function getConsent() {
+    function readConsent() {
         try {
-            const value = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const value = JSON.parse(consentStorage?.getItem(STORAGE_KEY) ?? 'null');
             return value && value.version === CONSENT_VERSION ? value : null;
         } catch (error) {
             return null;
         }
     }
 
+    function getConsentStorage() {
+        try {
+            return window.localStorage;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function setHubSpotTracking(allowed) {
+        const trackingQueue = window._hsq = window._hsq || [];
+        const consentQueue = window._hsp = window._hsp || [];
+        if (!allowed) trackingQueue.push(['doNotTrack']);
+        consentQueue.push(['setHubSpotConsent', { analytics: allowed, advertisement: false, functionality: false }]);
+        if (allowed) trackingQueue.push(['doNotTrack', { track: true }]);
+    }
+
     function removeAnalyticsCookies() {
         document.cookie.split(';').forEach(function (entry) {
             const name = entry.split('=')[0].trim();
-            if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid' || name === '_gat') {
+            if (ANALYTICS_COOKIES.has(name) || name.startsWith('_ga_')) {
                 document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
                 document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname + '; SameSite=Lax';
             }
@@ -76,9 +100,15 @@
         });
     }
 
-    function applyConsent(consent) {
-        const analytics = Boolean(consent && consent.analytics);
-        const externalMedia = Boolean(consent && consent.externalMedia);
+    function applyConsent(nextConsent) {
+        const analytics = nextConsent?.analytics === true;
+        const analyticsChanged = analytics !== (consent?.analytics === true);
+        consent = nextConsent;
+        window[GA_DISABLE_KEY] = !analytics;
+        if (analyticsChanged) {
+            setHubSpotTracking(analytics);
+            if (analytics) window._hsq.push(['trackPageView']);
+        }
         window.gtag('consent', 'update', {
             analytics_storage: analytics ? 'granted' : 'denied',
             ad_storage: 'denied',
@@ -87,20 +117,24 @@
         });
         if (analytics) loadAnalytics();
         else removeAnalyticsCookies();
-        if (externalMedia) loadExternalMedia();
+        if (consent?.externalMedia === true) loadExternalMedia();
         else unloadExternalMedia();
     }
 
     function saveConsent(analytics, externalMedia) {
-        const consent = {
+        const nextConsent = {
             version: CONSENT_VERSION,
             date: new Date().toISOString(),
             necessary: true,
             analytics: Boolean(analytics),
             externalMedia: Boolean(externalMedia)
         };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
-        applyConsent(consent);
+        try {
+            consentStorage?.setItem(STORAGE_KEY, JSON.stringify(nextConsent));
+        } catch (error) {
+            // The choice still applies on this page when browser storage is unavailable.
+        }
+        applyConsent(nextConsent);
         document.getElementById('cookie-banner').hidden = true;
         const dialog = document.getElementById('consent-dialog');
         if (dialog.open) dialog.close();
@@ -118,8 +152,7 @@
             frame.parentNode.insertBefore(placeholder, frame);
             frame.hidden = true;
             placeholder.querySelector('button').addEventListener('click', function () {
-                const current = getConsent() || {};
-                saveConsent(Boolean(current.analytics), true);
+                saveConsent(consent?.analytics === true, true);
             });
         });
     }
@@ -144,19 +177,18 @@
         dialog.className = 'consent-dialog';
         dialog.setAttribute('aria-labelledby', 'consent-dialog-title');
         dialog.innerHTML =
-            '<form method="dialog">' +
             '<h2 id="consent-dialog-title">Privacy settings</h2>' +
             '<p>Choose which optional services may load. You can change this choice at any time.</p>' +
             '<div class="consent-category"><input id="consent-necessary" type="checkbox" checked disabled>' +
             '<div><label for="consent-necessary">Necessary</label><p>Stores your privacy selection. Always active.</p></div></div>' +
             '<div class="consent-category"><input id="consent-analytics" type="checkbox">' +
-            '<div><label for="consent-analytics">Analytics</label><p>Allows Google Analytics to measure visits and site usage.</p></div></div>' +
+            '<div><label for="consent-analytics">Analytics</label><p>Allows Google Analytics and HubSpot to measure visits and site usage.</p></div></div>' +
             '<div class="consent-category"><input id="consent-media" type="checkbox">' +
             '<div><label for="consent-media">External media</label><p>Allows embedded YouTube and Vimeo players to load.</p></div></div>' +
             '<div class="consent-actions">' +
             '<button type="button" class="consent-button" data-dialog-action="save">Save choices</button>' +
             '<button type="button" class="consent-button" data-dialog-action="cancel">Cancel</button>' +
-            '</div></form>';
+            '</div>';
 
         document.body.appendChild(banner);
         document.body.appendChild(dialog);
@@ -184,46 +216,21 @@
     }
 
     function openSettings() {
-        const consent = getConsent() || {};
         const dialog = document.getElementById('consent-dialog');
-        dialog.querySelector('#consent-analytics').checked = Boolean(consent.analytics);
-        dialog.querySelector('#consent-media').checked = Boolean(consent.externalMedia);
+        dialog.querySelector('#consent-analytics').checked = consent?.analytics === true;
+        dialog.querySelector('#consent-media').checked = consent?.externalMedia === true;
         dialog.showModal();
-    }
-
-    function respectReducedMotion() {
-        const videos = Array.from(document.querySelectorAll('video[autoplay]'));
-        if (!videos.length) return;
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let paused = prefersReduced || localStorage.getItem(MOTION_KEY) === 'true';
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'consent-button motion-toggle';
-
-        function updateMotion() {
-            videos.forEach(function (video) {
-                if (paused) video.pause();
-                else video.play().catch(function () {});
-            });
-            button.textContent = paused ? 'Play animations' : 'Pause animations';
-            button.setAttribute('aria-pressed', String(paused));
-        }
-
-        button.addEventListener('click', function () {
-            paused = !paused;
-            localStorage.setItem(MOTION_KEY, String(paused));
-            updateMotion();
-        });
-        document.body.appendChild(button);
-        updateMotion();
     }
 
     document.addEventListener('DOMContentLoaded', function () {
         createMediaPlaceholders();
         createConsentUi();
-        respectReducedMotion();
-        const consent = getConsent();
         document.getElementById('cookie-banner').hidden = Boolean(consent);
         applyConsent(consent);
+        window.addEventListener('storage', function (event) {
+            if (event.storageArea !== consentStorage || (event.key !== STORAGE_KEY && event.key !== null)) return;
+            applyConsent(readConsent());
+            document.getElementById('cookie-banner').hidden = Boolean(consent);
+        });
     });
 }());

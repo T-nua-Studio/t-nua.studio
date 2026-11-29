@@ -7,6 +7,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 76px;
 }
 
 body {
@@ -104,7 +105,8 @@ body {
     position: relative;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link[aria-current="page"] {
     color: #66FFE2;
 }
 
@@ -119,7 +121,8 @@ body {
     transition: width 0.3s ease;
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
     width: 100%;
 }
 
@@ -405,16 +408,27 @@ body {
 }
 
 .projects-grid {
+    --project-card-width: 25rem;
+    --project-gap: clamp(1.5rem, 5vw, 3rem);
+    --project-track-min: max(
+        calc(0.7 * var(--project-card-width)),
+        calc((100% - 2 * var(--project-gap)) / 3)
+    );
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 3rem;
+    /* Keep at most three tracks, with the same columns after filtering. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--project-track-min)), 1fr));
+    gap: var(--project-gap);
 }
 
 .project-card {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    aspect-ratio: 4/3;
+    inline-size: min(100%, var(--project-card-width));
+    min-inline-size: 0;
+    justify-self: center;
+    aspect-ratio: 4 / 3;
     background: linear-gradient(135deg, #1A3F3F, #003C3C);
     border: 1px solid rgba(0, 166, 126, 0.2);
     transition: all 0.4s ease;
@@ -629,33 +643,13 @@ body {
     min-width: 190px;
 }
 
-.contact-modal-open {
-    overflow: hidden;
-}
-
-.contact-modal[hidden] {
-    display: none;
-}
-
 .contact-modal {
     position: fixed;
-    z-index: 10000;
     inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-}
-
-.contact-modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.82);
-}
-
-.contact-modal-dialog {
-    position: relative;
-    width: min(680px, 100%);
+    margin: auto;
+    width: min(680px, calc(100% - 2rem));
     max-height: min(90vh, 860px);
+    max-height: min(90dvh, 860px);
     overflow-y: auto;
     padding: clamp(1.5rem, 4vw, 3rem);
     color: #fff;
@@ -665,12 +659,23 @@ body {
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
 }
 
-.contact-modal-dialog h2 {
-    margin: 0 3.5rem 0.5rem 0;
-    color: #66ffe2;
+.contact-modal:modal {
+    overscroll-behavior: contain;
 }
 
-.contact-modal-dialog > p {
+.contact-modal::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(0, 0, 0, 0.82);
+}
+
+.contact-modal h1 {
+    margin: 0 4.5rem 1.25rem 0;
+    color: #66ffe2;
+    font-size: 1.5rem;
+}
+
+.contact-modal > p {
     margin-bottom: 1.5rem;
     color: #d6dfdd;
 }
@@ -679,37 +684,47 @@ body {
     position: absolute;
     top: 1.25rem;
     right: 1.25rem;
+    min-height: 44px;
     padding: 0.4rem 0.7rem;
     color: #66ffe2;
     background: transparent;
     border: 1px solid rgba(102, 255, 226, 0.45);
     border-radius: 8px;
+    font: inherit;
     cursor: pointer;
 }
 
+/* HubSpot's transparent iframe contains light-colored text. */
 .hubspot-contact-form {
     min-height: 160px;
-    --hsf-global__color: #ffffff;
-    --hsf-heading__color: #ffffff;
-    --hsf-richtext__color: #ffffff;
-    --hsf-field-label__color: #ffffff;
-    --hsf-field-description__color: #ffffff;
-    --hsf-field-footer__color: #ffffff;
-    --hsf-field-input__color: #07110f;
-    --hsf-field-textarea__color: #07110f;
+    padding: 1rem;
+    color: #edf7f4;
+    background: #081512;
+    border-radius: 14px;
+    color-scheme: light;
 }
 
-.hubspot-form-loading,
-.hubspot-form-message {
-    color: #d6dfdd;
+#hubspot-contact-form[inert] {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
 }
 
-.hubspot-form-success {
-    color: #66ffe2;
+.hubspot-form-status {
+    color: inherit;
 }
 
 .hubspot-form-error {
     color: #ffb4ab;
+}
+
+.hubspot-form-error a {
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+.hubspot-form-error a:focus-visible {
+    outline-color: currentColor;
 }
 
 .hubspot-contact-form .hs-form-field {
@@ -719,7 +734,7 @@ body {
 .hubspot-contact-form label {
     display: block;
     margin-bottom: 0.4rem;
-    color: #fff;
+    color: inherit;
     font-weight: 600;
 }
 
@@ -728,9 +743,9 @@ body {
 .hubspot-contact-form select {
     width: 100%;
     padding: 1rem;
-    color: #fff;
+    color: inherit;
     background: rgba(0, 166, 126, 0.05);
-    border: 2px solid rgba(0, 166, 126, 0.2);
+    border: 2px solid #6b817b;
     border-radius: 15px;
     font: inherit;
 }
@@ -743,8 +758,8 @@ body {
 .hubspot-contact-form input:focus,
 .hubspot-contact-form textarea:focus,
 .hubspot-contact-form select:focus {
-    outline: none;
-    border-color: #66ffe2;
+    outline: 2px solid #00624d;
+    outline-offset: 2px;
     background: rgba(0, 166, 126, 0.1);
     box-shadow: 0 0 20px rgba(0, 166, 126, 0.2);
 }
@@ -753,7 +768,7 @@ body {
 .hubspot-contact-form .hs-error-msg {
     margin: 0.4rem 0 0;
     padding: 0;
-    color: #ffb4ab;
+    color: #9a2116;
     font-size: 0.92rem;
     list-style: none;
 }
@@ -777,12 +792,11 @@ body {
 
 @media (max-width: 600px) {
     .contact-modal {
-        align-items: start;
-        padding: 0.5rem;
-    }
-
-    .contact-modal-dialog {
+        bottom: auto;
+        margin-top: 0.5rem;
+        width: calc(100% - 1rem);
         max-height: calc(100vh - 1rem);
+        max-height: calc(100dvh - 1rem);
         border-radius: 18px;
     }
 }
@@ -887,27 +901,46 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .hamburger {
+    .nav-container {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .nav-enhanced .hamburger {
         display: flex;
     }
-    
-    .nav-menu {
+
+    .nav-enhanced .nav-menu {
         position: fixed;
-        left: -100%;
-        top: 70px;
-        flex-direction: column;
-        background-color: rgba(10, 10, 10, 0.95);
+        inset: 72px 0 auto;
         width: 100%;
+        max-height: calc(100vh - 72px);
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 2rem;
+        margin: 0;
+        border: 0;
+        background-color: rgba(10, 10, 10, 0.95);
         text-align: center;
-        transition: 0.3s;
         backdrop-filter: blur(10px);
         padding: 2rem 0;
     }
-    
-    .nav-menu.active {
-        left: 0;
+
+    .nav-menu[hidden] {
+        display: none;
     }
-    
+
+    .nav-menu[popover]:not(:popover-open) {
+        display: none;
+    }
+
     .hero-container {
         grid-template-columns: 1fr;
         text-align: center;
@@ -925,10 +958,6 @@ body {
     
     .hero-cta {
         justify-content: center;
-    }
-    
-    .projects-grid {
-        grid-template-columns: 1fr;
     }
     
     .gallery-grid {

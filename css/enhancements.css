@@ -325,7 +325,7 @@
 
 .blog-preview-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 3rem;
     margin-bottom: 3rem;
 }
@@ -345,6 +345,7 @@
 }
 
 .blog-card-image {
+    display: block;
     width: 100%;
     height: 200px;
     object-fit: cover;
@@ -769,9 +770,12 @@
 
 .projects {
     position: relative;
-    padding: 8rem 2rem;
+    padding: 8rem clamp(0rem, calc(25% - 5.5rem), 2rem);
     background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
-    overflow-x: hidden;
+}
+
+.projects > .container {
+    width: 100%;
 }
 
 .projects .section-title {
@@ -815,15 +819,6 @@
     box-shadow: 0 0 20px rgba(78, 240, 195, 0.2);
 }
 
-/* Projects Grid */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
 .project-card {
     position: relative;
     border-radius: 20px;
@@ -832,8 +827,7 @@
     transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
     display: flex;
     flex-direction: column;
-    height: 100%;
-    min-height: 300px;
+    container-type: inline-size;
     cursor: pointer;
 }
 
@@ -857,9 +851,16 @@
     align-items: flex-end;
     justify-content: flex-start;
     overflow: hidden;
-    min-height: 300px;
     filter: grayscale(100%);
     transition: filter 0.4s ease;
+}
+
+.project-thumbnail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .project-image::before {
@@ -869,36 +870,40 @@
     left: 0;
     right: 0;
     bottom: 0;
+    z-index: 1;
     background: linear-gradient(to top, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.4) 40%, transparent);
     transition: all 0.4s ease;
 }
 
-.project-card:hover .project-image {
+.project-card:is(:hover, :focus-within) .project-image {
     filter: grayscale(0%);
 }
 
-.project-card:hover .project-image::before {
+.project-card:is(:hover, :focus-within) .project-image::before {
     background: linear-gradient(to top, rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.3) 30%, transparent);
 }
 
 .project-overlay {
     position: relative;
     z-index: 2;
+    width: 100%;
+    padding: 1rem;
+    padding: clamp(1rem, 6cqi, 1.5rem);
+    color: var(--text);
     opacity: 0;
+    transition: opacity 0.4s ease;
 }
 
-.project-card:hover .project-overlay {
+.project-card:is(:hover, :focus-within) .project-overlay {
     opacity: 1;
-    padding: 1.5rem;
-    width: 100%;
-    color: var(--text);
-    transition: all 0.4s ease;
 }
 
 .project-overlay h3 {
     font-family: 'Sora', sans-serif;
     font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-size: clamp(1.1rem, 6cqi, 1.5rem);
     font-weight: 700;
+    line-height: 1.25;
     margin: 0 0 0.3rem 0;
     color: var(--text);
 }
@@ -915,23 +920,82 @@
     padding: 0.6rem 1.2rem;
     background: var(--mint);
     color: var(--bg-a);
-    opacity: 0;
-    transform: translateY(10px);
-}
-
-.project-card:hover .project-link {
-    opacity: 1;
-    transform: translateY(0);
     text-decoration: none;
     border-radius: 50px;
     font-weight: 600;
     font-size: 0.8rem;
+    opacity: 0;
+    transform: translateY(10px);
     transition: all 0.3s ease;
+}
+
+.project-card:is(:hover, :focus-within) .project-link {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .project-link:hover {
     transform: translateX(4px);
     box-shadow: 0 10px 30px rgba(78, 240, 195, 0.3);
+}
+
+/* Cockaigne installation */
+.cockaigne-overview,
+.cockaigne-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 4vw, 4rem);
+}
+
+.cockaigne-overview {
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.cockaigne-embed iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 20px;
+}
+
+.cockaigne-embed .external-media {
+    position: static;
+    min-height: 12rem;
+}
+
+.cockaigne-panel {
+    padding: clamp(1rem, 5vw, 4rem);
+}
+
+.cockaigne-channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.cockaigne-channels video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #222;
+    box-shadow: 0 4px 24px #0005;
+}
+
+.cockaigne-details {
+    margin-top: 3rem;
+}
+
+@media (max-width: 700px) {
+    .cockaigne-overview,
+    .cockaigne-details,
+    .cockaigne-channels {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* ========= CASE STUDY PAGE STYLES ========= */
@@ -1196,21 +1260,6 @@
         font-size: 0.8rem;
     }
     
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-        max-width: 100%;
-    }
-
-    .project-card {
-        min-height: 300px;
-        max-width: 100%;
-    }
-
-    .project-image {
-        min-height: 300px;
-    }
-    
     .project-info {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
@@ -1235,12 +1284,6 @@
 }
 
 @media (max-width: 480px) {
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        max-width: 100%;
-    }
-    
     .filter-btn {
         padding: 0.5rem 1rem;
         font-size: 0.75rem;

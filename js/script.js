@@ -1,49 +1,65 @@
-// Mobile Navigation
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
+// Mobile navigation
+const navToggle = document.querySelector('.hamburger');
+const navMenu = navToggle && document.getElementById(navToggle.getAttribute('aria-controls'));
 
-if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-        const isOpen = hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active', isOpen);
-        hamburger.setAttribute('aria-expanded', String(isOpen));
-        hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    });
+if (navToggle && navMenu) {
+    const narrowNav = window.matchMedia('(max-width: 768px)');
+    const supportsPopover = 'popoverTargetElement' in HTMLButtonElement.prototype;
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && navMenu.classList.contains('active')) {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', 'Open navigation menu');
-            hamburger.focus();
-        }
-    });
-}
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-    if (hamburger && navMenu) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.setAttribute('aria-label', 'Open navigation menu');
+    function setExpanded(expanded) {
+        navToggle.setAttribute('aria-expanded', String(expanded));
     }
-}));
 
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+    function closeMenu() {
+        if (!narrowNav.matches) return;
+        if (supportsPopover) {
+            if (navMenu.matches(':popover-open')) navMenu.hidePopover();
+        } else {
+            navMenu.hidden = true;
+            setExpanded(false);
+        }
+    }
+
+    function updateNavigation() {
+        if (supportsPopover && narrowNav.matches) {
+            navMenu.setAttribute('popover', 'auto');
+            navToggle.setAttribute('popovertarget', navMenu.id);
+        } else if (supportsPopover) {
+            navMenu.removeAttribute('popover');
+            navToggle.removeAttribute('popovertarget');
+        } else {
+            navMenu.hidden = narrowNav.matches;
+        }
+        setExpanded(false);
+    }
+
+    if (supportsPopover) {
+        navMenu.addEventListener('beforetoggle', (event) => {
+            setExpanded(event.newState === 'open');
+        });
+    } else {
+        navToggle.addEventListener('click', () => {
+            navMenu.hidden = !navMenu.hidden;
+            setExpanded(!navMenu.hidden);
+        });
+        navToggle.closest('nav').addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && narrowNav.matches && !navMenu.hidden) {
+                closeMenu();
+                navToggle.focus();
+            }
+        });
+    }
+
+    navMenu.addEventListener('click', (event) => {
+        if (event.target.closest('a[href]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+            closeMenu();
         }
     });
-});
+
+    updateNavigation();
+    navToggle.closest('.nav-container').classList.add('nav-enhanced');
+    narrowNav.addEventListener('change', updateNavigation);
+}
 
 // Navbar background on scroll
 window.addEventListener('scroll', () => {
@@ -87,141 +103,81 @@ document.addEventListener('DOMContentLoaded', () => {
 // HubSpot contact form. The form itself owns validation and submission;
 // this code only loads the official embed once and manages the modal.
 document.addEventListener('DOMContentLoaded', () => {
-    const modal = document.querySelector('[data-contact-modal]');
+    const modal = document.querySelector('#contact-dialog');
     const openButton = document.querySelector('[data-open-contact-form]');
     const target = document.querySelector('#hubspot-contact-form');
     if (!modal || !openButton || !target) return;
 
+    const loading = modal.querySelector('[data-contact-loading]');
+    const error = modal.querySelector('[data-contact-error]');
     const HUBSPOT_FORM_ID = '10e6f99d-19ac-4544-900b-5d2edc31ce70';
     const HUBSPOT_SCRIPT_SRC = 'https://js-eu1.hsforms.net/forms/embed/146755814.js';
-    let hubspotScriptPromise;
-    let formInitialised = false;
-    let previousFocus = null;
+    let loadingTimeout;
 
-    function isConfigured() {
-        return Boolean(HUBSPOT_FORM_ID);
+    function showFallback() {
+        loading.hidden = true;
+        error.hidden = false;
     }
 
-    function setFormMessage(message, className) {
-        target.innerHTML = '';
-        const messageElement = document.createElement('p');
-        messageElement.className = className || 'hubspot-form-message';
-        messageElement.textContent = message;
-        target.appendChild(messageElement);
-    }
+    window.addEventListener('hs-form-event:on-ready', (event) => {
+        if (event.detail?.formId !== HUBSPOT_FORM_ID) return;
 
-    function loadHubSpotScript() {
-        if (hubspotScriptPromise) return hubspotScriptPromise;
+        const iframe = target.querySelector('iframe');
+        if (!iframe || !target.inert) return;
 
-        hubspotScriptPromise = new Promise((resolve, reject) => {
-            let settled = false;
-            const finish = (callback, value) => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timeoutId);
-                callback(value);
-            };
-            const timeoutId = setTimeout(() => finish(reject, new Error('HubSpot Forms script timed out')), 15000);
-            const existingScript = document.querySelector(`script[src="${HUBSPOT_SCRIPT_SRC}"]`);
-            if (existingScript) {
-                if (existingScript.dataset.loaded === 'true') {
-                    finish(resolve, true);
-                } else {
-                    existingScript.addEventListener('load', () => {
-                        existingScript.dataset.loaded = 'true';
-                        finish(resolve, true);
-                    }, { once: true });
-                    existingScript.addEventListener('error', () => {
-                        existingScript.remove();
-                        finish(reject, new Error('HubSpot Forms script failed to load'));
-                    }, { once: true });
-                }
-                return;
-            }
-
-            const script = document.createElement('script');
-            script.charset = 'utf-8';
-            script.type = 'text/javascript';
-            script.src = HUBSPOT_SCRIPT_SRC;
-            script.onload = () => {
-                script.dataset.loaded = 'true';
-                finish(resolve, true);
-            };
-            script.onerror = () => {
-                script.remove();
-                finish(reject, new Error('HubSpot Forms script failed to load'));
-            };
-            document.head.appendChild(script);
+        const observer = new ResizeObserver(() => {
+            if (!iframe.offsetHeight) return;
+            observer.disconnect();
+            iframe.title = 'Contact form';
+            clearTimeout(loadingTimeout);
+            loading.hidden = true;
+            error.hidden = true;
+            target.inert = false;
         });
-        return hubspotScriptPromise;
-    }
-
-    function initialiseForm() {
-        if (formInitialised) return;
-        formInitialised = true;
-
-        if (!isConfigured()) {
-            setFormMessage('The contact form is not configured yet. Please add the HubSpot Form ID before publishing.', 'hubspot-form-error');
-            return;
-        }
-
-        target.innerHTML = '<div class="hs-form-frame" data-region="eu1" data-form-id="' + HUBSPOT_FORM_ID + '" data-portal-id="146755814"></div>';
-        loadHubSpotScript()
-            .then(() => {
-                const frame = target.querySelector('.hs-form-frame');
-                if (frame) frame.setAttribute('aria-label', 'HubSpot contact form');
-            })
-            .catch(() => {
-                formInitialised = false;
-                hubspotScriptPromise = null;
-                document.querySelector(`script[src="${HUBSPOT_SCRIPT_SRC}"]`)?.remove();
-                setFormMessage('We could not load the contact form. Please try again or email inf@t-nua.studio.', 'hubspot-form-error');
-            });
-    }
-
-    function getFocusableElements() {
-        return modal.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
-    }
-
-    function openModal() {
-        previousFocus = document.activeElement;
-        modal.hidden = false;
-        document.body.classList.add('contact-modal-open');
-        openButton.setAttribute('aria-expanded', 'true');
-        initialiseForm();
-        modal.querySelector('.contact-modal-close').focus();
-    }
-
-    function closeModal() {
-        modal.hidden = true;
-        document.body.classList.remove('contact-modal-open');
-        openButton.setAttribute('aria-expanded', 'false');
-        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
-    }
-
-    openButton.setAttribute('aria-expanded', 'false');
-    openButton.addEventListener('click', openModal);
-    modal.querySelectorAll('[data-contact-close]').forEach((element) => element.addEventListener('click', closeModal));
-    modal.querySelector('.contact-modal-dialog').addEventListener('click', (event) => event.stopPropagation());
-    modal.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            closeModal();
-            return;
-        }
-        if (event.key !== 'Tab') return;
-        const focusable = [...getFocusableElements()];
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
+        observer.observe(iframe);
     });
+
+    openButton.addEventListener('click', () => {
+        modal.showModal();
+        if (target.firstChild) return;
+
+        loading.hidden = false;
+        error.hidden = true;
+
+        const container = document.createElement('div');
+        container.className = 'hs-form-frame';
+        container.dataset.region = 'eu1';
+        container.dataset.formId = HUBSPOT_FORM_ID;
+        container.dataset.portalId = '146755814';
+        target.appendChild(container);
+
+        const script = document.createElement('script');
+        script.src = HUBSPOT_SCRIPT_SRC;
+        script.addEventListener('error', () => {
+            clearTimeout(loadingTimeout);
+            script.remove();
+            container.remove();
+            showFallback();
+        }, { once: true });
+        loadingTimeout = setTimeout(showFallback, 15000);
+        document.head.appendChild(script);
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        function isOutside(event) {
+            const bounds = modal.getBoundingClientRect();
+            return event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom;
+        }
+
+        modal.addEventListener('pointerdown', (event) => { pressedOutside = isOutside(event); });
+        modal.addEventListener('pointerup', (event) => {
+            if (pressedOutside && isOutside(event)) modal.close();
+            pressedOutside = false;
+        });
+        modal.addEventListener('pointercancel', () => { pressedOutside = false; });
+    }
 });
 
 // Parallax effect for hero elements
@@ -327,43 +283,87 @@ if (scrollProgress) {
     });
 }
 
-// ========= HERO VIDEO HOVER PLAY/PAUSE LOGIC =========
-document.addEventListener('DOMContentLoaded', function() {
-    const heroSection = document.querySelector('.hero');
-    const heroVideo = document.getElementById('hero-video');
-    
-    if (heroSection && heroVideo) {
-        // Desktop: Hover play/pause functionality
-        let isDesktop = window.matchMedia('(hover: hover)').matches;
-        
-        if (isDesktop) {
-            // Initially pause the video on desktop (showing poster frame)
-            heroVideo.pause();
-            heroVideo.currentTime = 0;
-            
-            // Play on hover
-            heroSection.addEventListener('mouseenter', function() {
-                heroVideo.play().catch(err => {
-                    console.log('Video autoplay prevented:', err);
-                });
-                heroVideo.classList.add('playing');
-            });
-            
-            // Pause on mouse leave (keep current frame)
-            heroSection.addEventListener('mouseleave', function() {
-                heroVideo.pause();
-                heroVideo.classList.remove('playing');
-            });
-        } else {
-            // Mobile: Auto-play with loop (already set in HTML)
-            heroVideo.play().catch(err => {
-                console.log('Mobile video autoplay prevented:', err);
-            });
-        }
-        
-        // Ensure video is muted (safety check)
-        heroVideo.muted = true;
+function setupBackgroundVideos() {
+    const videos = Array.from(document.querySelectorAll('video[data-motion]'));
+    if (!videos.length) return;
+
+    const motionKey = 'tnua-motion-paused';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = window.matchMedia('(hover: hover)');
+    const visible = new Set();
+    const heroVideo = document.querySelector('video[data-motion="hero"]');
+    const heroSection = heroVideo?.closest('.hero');
+    let heroHovered = false;
+    let paused = false;
+
+    try {
+        paused = localStorage.getItem(motionKey) === 'true';
+    } catch {
+        // Keep the control usable when browser storage is blocked.
     }
+
+    function syncVideo(video) {
+        const waitingForHover = video === heroVideo && hover.matches && !heroHovered;
+        if (paused || reducedMotion.matches || document.hidden || !visible.has(video) || waitingForHover) {
+            video.pause();
+            return;
+        }
+
+        if (!video.hasAttribute('src')) video.src = video.dataset.src;
+        if (video.paused) video.play().catch(() => {});
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'consent-button motion-toggle';
+
+    function syncMotion() {
+        button.textContent = paused ? 'Play animations' : 'Pause animations';
+        button.hidden = reducedMotion.matches;
+        videos.forEach(syncVideo);
+    }
+
+    button.addEventListener('click', () => {
+        paused = !paused;
+        try {
+            localStorage.setItem(motionKey, String(paused));
+        } catch {
+            // The choice still applies to this page.
+        }
+        syncMotion();
+    });
+    document.body.appendChild(button);
+
+    if (heroSection) {
+        heroSection.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'touch') return;
+            heroHovered = true;
+            syncVideo(heroVideo);
+        });
+        heroSection.addEventListener('pointerleave', () => {
+            heroHovered = false;
+            syncVideo(heroVideo);
+        });
+        heroVideo.addEventListener('playing', () => heroVideo.classList.add('playing'));
+        heroVideo.addEventListener('pause', () => heroVideo.classList.remove('playing'));
+        hover.addEventListener('change', () => syncVideo(heroVideo));
+    }
+
+    const visibilityObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.1) visible.add(entry.target);
+            else visible.delete(entry.target);
+            syncVideo(entry.target);
+        }
+    }, { threshold: 0.1 });
+    videos.forEach((video) => visibilityObserver.observe(video));
+    document.addEventListener('visibilitychange', syncMotion);
+    reducedMotion.addEventListener('change', syncMotion);
+    syncMotion();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    setupBackgroundVideos();
 
     // ========= PROJECT FILTER FUNCTIONALITY =========
     const filterButtons = document.querySelectorAll('.filter-btn');

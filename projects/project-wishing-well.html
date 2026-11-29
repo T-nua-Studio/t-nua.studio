@@ -35,6 +35,11 @@
                     <span class="logo-text">T-NUA STUDIO</span>
                 </a>
             </div>
+            <button type="button" class="hamburger" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
             <ul class="nav-menu" id="primary-menu">
                 <li class="nav-item">
                     <a href="../index.html#home" class="nav-link">Home</a>
@@ -49,11 +54,6 @@
                     <a href="../index.html#contact" class="nav-link">Contact</a>
                 </li>
             </ul>
-            <button type="button" class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
         </div>
     </nav>
     </header>
@@ -61,9 +61,7 @@
 
     <!-- Project Hero -->
     <section class="project-hero">
-        <video class="project-hero-video" aria-hidden="true" tabindex="-1" autoplay muted playsinline loop poster="../assets/wishing-well.jpg">
-            <source src="../assets/videos/wishing-well.mp4" type="video/mp4">
-        </video>
+        <video class="project-hero-video" aria-hidden="true" tabindex="-1" data-motion muted playsinline loop preload="none" width="1440" height="1920" poster="../assets/wishing-well.jpg" data-src="../assets/videos/wishing-well.mp4"></video>
         
         <div class="project-hero-content">
             <h1 class="project-hero-title">Wishing Well</h1>
@@ -133,7 +131,7 @@
         <h3>Project Gallery</h3>
         <div class="project-gallery-grid">
             <div class="project-gallery-item">
-                <video controls muted playsinline poster="../assets/wishing-well.jpg">
+                <video controls muted playsinline loading="lazy" preload="none" width="1440" height="1920" poster="../assets/wishing-well.jpg">
                     <source src="../assets/videos/wishing-well.mp4" type="video/mp4">
                 </video>
             </div>

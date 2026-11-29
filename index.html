@@ -66,9 +66,15 @@
                     <img src="assets/T-NUA-logo.webp" alt="" class="logo">
                     <span class="logo-text">T-NUA STUDIO</span>
                 </a>
-            </div><ul class="nav-menu" id="primary-menu">
+            </div>
+            <button type="button" class="hamburger" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-menu" id="primary-menu">
                 <li class="nav-item">
-                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#home" class="nav-link" aria-current="page">Home</a>
                 </li>
                 <li class="nav-item">
                     <a href="#projects" class="nav-link">Projects</a>
@@ -80,32 +86,17 @@
                     <a href="#contact" class="nav-link">Contact</a>
                 </li>
             </ul>
-            <button type="button" class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
         </div>
     </nav>
     </header>
     <main id="main-content" tabindex="-1">
 
         <!-- Hero Section (Liquid Glass + Video Background) -->
-        <section id="home" class="hero">
+        <section id="home" tabindex="-1" class="hero">
             <!-- Video Background -->
-            <video 
-                id="hero-video" 
-                class="hero-video" 
-                autoplay 
-                muted 
-                playsinline 
-                loop
-                poster="assets/videos/thumbnails/2-Tnua-logo.jpg"
-                aria-hidden="true"
-                tabindex="-1">
-                <source src="assets/videos/2-Tnua-logo.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            <video id="hero-video" class="hero-video" data-motion="hero"
+                   data-src="assets/videos/previews/hero.mp4" poster="assets/videos/previews/hero.webp"
+                   width="1080" height="1080" preload="none" muted playsinline loop aria-hidden="true"></video>
 
             <div class="glass hero-glass">
                 <div class="hero-content">
@@ -125,9 +116,9 @@
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-visual">
-                        <video autoplay muted playsinline loop poster="assets/videos/thumbnails/1.jpg" class="service-video" loading="lazy" aria-hidden="true" tabindex="-1">
-                            <source src="assets/videos/1.mp4" type="video/mp4">
-                        </video>
+                        <video class="service-video" data-motion
+                               data-src="assets/videos/previews/service-videos.mp4" poster="assets/videos/previews/service-videos.webp"
+                               width="640" height="640" preload="none" muted playsinline loop aria-hidden="true"></video>
                     </div>
                     <div class="service-content">
                         <h3 class="service-title">VIDEOS</h3>
@@ -136,9 +127,9 @@
                 </div>
                 <div class="service-card">
                     <div class="service-visual">
-                        <video autoplay muted playsinline loop poster="assets/videos/thumbnails/3.jpg" class="service-video" loading="lazy" aria-hidden="true" tabindex="-1">
-                            <source src="assets/videos/3.mp4" type="video/mp4">
-                        </video>
+                        <video class="service-video" data-motion
+                               data-src="assets/videos/previews/service-interactive.mp4" poster="assets/videos/previews/service-interactive.webp"
+                               width="640" height="640" preload="none" muted playsinline loop aria-hidden="true"></video>
                     </div>
                     <div class="service-content">
                         <h3 class="service-title">INTERACTIVE CONTENT</h3>
@@ -147,9 +138,9 @@
                 </div>
                 <div class="service-card">
                     <div class="service-visual">
-                        <video autoplay muted playsinline loop poster="assets/videos/thumbnails/Ipod_motion.jpg" class="service-video" loading="lazy" aria-hidden="true" tabindex="-1">
-                            <source src="assets/videos/Ipod_motion.mp4" type="video/mp4">
-                        </video>
+                        <video class="service-video" data-motion
+                               data-src="assets/videos/previews/service-immersive.mp4" poster="assets/videos/previews/service-immersive.webp"
+                               width="640" height="640" preload="none" muted playsinline loop aria-hidden="true"></video>
                     </div>
                     <div class="service-content">
                         <h3 class="service-title">IMMERSIVE EXPERIENCES</h3>
@@ -161,7 +152,7 @@
     </section>
 
     <!-- Projects Portfolio -->
-    <section id="projects" class="projects">
+    <section id="projects" tabindex="-1" class="projects">
         <div class="container">
             <h2 class="section-title">PROJECTS</h2>
             
@@ -181,7 +172,11 @@
             <div class="projects-grid">
                 <!-- TnuaXR -->
                 <div class="project-card" data-tags="interactive,vr">
-                    <div class="project-image" style="background: url('assets/TnuaXR.webp') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/tnua-xr-900.webp"
+                             srcset="assets/previews/tnua-xr-480.webp 480w, assets/previews/tnua-xr-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="720" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>TnuaXR</h3>
                             <p>Interactive XR experience</p>
@@ -192,7 +187,11 @@
 
                 <!-- Real Estate Mixed Reality Experience -->
                 <div class="project-card" data-tags="ar,vr,interactive">
-                    <div class="project-image" style="background: url('assets/real-estate-mr.png') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/real-estate-mr-900.webp"
+                             srcset="assets/previews/real-estate-mr-480.webp 480w, assets/previews/real-estate-mr-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="502" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Real Estate MR Experience</h3>
                             <p>AI-powered Mixed Reality Personalised Experience for property walkthroughs.</p>
@@ -203,7 +202,11 @@
 
                 <!-- Wishing Well -->
                 <div class="project-card" data-tags="installation,interactive">
-                    <div class="project-image" style="background: url('assets/wishing-well.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/wishing-well-900.webp"
+                             srcset="assets/previews/wishing-well-480.webp 480w, assets/previews/wishing-well-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="506" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Wishing Well</h3>
                             <p>A site-specific art installation by Anna Fromchenko incorporating video, sound, and sculpture.</p>
@@ -214,7 +217,11 @@
 
                 <!-- Hot Wheels Champion Experience -->
                 <div class="project-card" data-tags="installation">
-                    <div class="project-image" style="background: url('assets/HotWheels_champion_experience/HotWheels_champion%20experience3.webp') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/hot-wheels-900.webp"
+                             srcset="assets/previews/hot-wheels-480.webp 480w, assets/previews/hot-wheels-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="502" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Hot Wheels Champion Experience</h3>
                             <p>My Virtual Hot Wheels Drive</p>
@@ -225,7 +232,11 @@
                 
                 <!-- Cockaigne Project -->
                 <div class="project-card" data-tags="installation">
-                    <div class="project-image" style="background: url('assets/videos/cockaigne/cockaigne.webp') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/cockaigne-900.webp"
+                             srcset="assets/previews/cockaigne-480.webp 480w, assets/previews/cockaigne-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="520" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Cockaigne</h3>
                             <p>A three-channel video installation exploring reality, virtuality, and Zionism through gaming perspectives.</p>
@@ -236,7 +247,11 @@
                 
                 <!-- Brainbox -->
                 <div class="project-card" data-tags="animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/Brainbox.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/brainbox-900.webp"
+                             srcset="assets/previews/brainbox-480.webp 480w, assets/previews/brainbox-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1332" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Brainbox</h3>
                             <p>CGI video animation for tech product</p>
@@ -247,7 +262,11 @@
                 
                 <!-- CGI ad for Israeli Diamond -->
                 <div class="project-card" data-tags="cgi,animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/CGI_ad_for_israelidiamond.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/israeli-diamond-900.webp"
+                             srcset="assets/previews/israeli-diamond-480.webp 480w, assets/previews/israeli-diamond-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1600" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Israeli Diamond Campaign</h3>
                             <p>Luxury CGI advertising campaign</p>
@@ -258,7 +277,11 @@
                 
                 <!-- Ravi-levi -->
                 <div class="project-card" data-tags="cgi,animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/Ravi-levi.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/ravi-levi-900.webp"
+                             srcset="assets/previews/ravi-levi-480.webp 480w, assets/previews/ravi-levi-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1200" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Ravi Levi Campaign</h3>
                             <p>Commercial video production</p>
@@ -269,7 +292,11 @@
                 
                 <!-- Sala -->
                 <div class="project-card" data-tags="cgi,animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/Sala.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/sala-900.webp"
+                             srcset="assets/previews/sala-480.webp 480w, assets/previews/sala-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1600" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Sala Project</h3>
                             <p>Interactive animation experience</p>
@@ -280,7 +307,11 @@
                 
                 <!-- Sand and Wind -->
                 <div class="project-card" data-tags="animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/Sand-and-wind.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/sand-and-wind-900.webp"
+                             srcset="assets/previews/sand-and-wind-480.webp 480w, assets/previews/sand-and-wind-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="900" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Sand and Wind</h3>
                             <p>Installation and animation</p>
@@ -291,7 +322,11 @@
                 
                 <!-- TISSF 2024 -->
                 <div class="project-card" data-tags="cgi,animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/TISSF2024.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/tissf-900.webp"
+                             srcset="assets/previews/tissf-480.webp 480w, assets/previews/tissf-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1600" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>TISSF 2024</h3>
                             <p>Festival installation project</p>
@@ -302,7 +337,11 @@
                 
                 <!-- Yad Mordechai Shavuot -->
                 <div class="project-card" data-tags="cgi,animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/Yad-Morddechai-Shavuot-CGI.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/yad-mordechai-shavuot-900.webp"
+                             srcset="assets/previews/yad-mordechai-shavuot-480.webp 480w, assets/previews/yad-mordechai-shavuot-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1600" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Yad Mordechai Shavuot</h3>
                             <p>CGI animation for cultural event</p>
@@ -313,7 +352,11 @@
                 
                 <!-- Yad Mordechai Olive Oil -->
                 <div class="project-card" data-tags="cgi,animation">
-                    <div class="project-image" style="background: url('assets/videos/thumbnails/Yad-mordechai.jpg') center center / cover no-repeat;">
+                    <div class="project-image">
+                        <img class="project-thumbnail" src="assets/previews/yad-mordechai-olive-oil-900.webp"
+                             srcset="assets/previews/yad-mordechai-olive-oil-480.webp 480w, assets/previews/yad-mordechai-olive-oil-900.webp 900w"
+                             sizes="auto, min(25rem, 100vw)"
+                             width="900" height="1600" alt="" loading="lazy" decoding="async">
                         <div class="project-overlay">
                             <h3>Yad Mordechai Olive Oil</h3>
                             <p>CGI social media campaign</p>
@@ -331,7 +374,10 @@
             <h2 class="section-title">BLOG</h2>
             <div class="blog-preview-grid">
                 <div class="blog-card">
-                    <div class="blog-card-image" style="background: url('assets/show_dont_tell_main.webp') center/cover no-repeat;"></div>
+                    <img class="blog-card-image" src="assets/previews/show-dont-tell-900.webp"
+                         srcset="assets/previews/show-dont-tell-480.webp 480w, assets/previews/show-dont-tell-900.webp 900w"
+                         sizes="(max-width: 1248px) calc(100vw - 88px), 1160px"
+                         width="900" height="502" alt="" loading="lazy" decoding="async">
                     <div class="blog-card-content">
                         <h3 class="blog-card-title">Show. Don't Tell</h3>
                         <p class="blog-card-excerpt">In today's digital age, selling objects that don't physically exist is no longer a challenge—at least, it doesn't have to be.</p>
@@ -378,31 +424,34 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="contact">
+    <section id="contact" tabindex="-1" class="contact">
         <div class="container">
             <div class="contact-content">
                 <h2 class="section-title">LET'S CREATE SOMETHING EXTRAORDINARY TOGETHER</h2>
                 <div class="contact-form-container">
-                    <button type="button" class="btn btn-primary contact-open-button" data-open-contact-form>
+                    <button type="button" class="btn btn-primary contact-open-button" data-open-contact-form aria-haspopup="dialog" aria-controls="contact-dialog">
                         Send Message
                     </button>
-                    <p class="form-status" data-contact-status role="status" aria-live="polite"></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="contact-modal" data-contact-modal hidden>
-        <div class="contact-modal-backdrop" data-contact-close tabindex="-1"></div>
-        <section class="contact-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-describedby="contact-modal-description">
-            <button type="button" class="contact-modal-close" data-contact-close aria-label="Close contact form">Close</button>
-            <h2 id="contact-modal-title">Send us a message</h2>
-            <p id="contact-modal-description">Tell us a little about your project and we will get back to you.</p>
-            <div id="hubspot-contact-form" class="hubspot-contact-form" aria-live="polite">
-                <p class="hubspot-form-loading">Loading contact form…</p>
-            </div>
-        </section>
-    </div>
+    <dialog id="contact-dialog" class="contact-modal" aria-labelledby="contact-modal-title" closedby="any">
+        <h1 id="contact-modal-title">Send us a message</h1>
+        <form method="dialog">
+            <button type="submit" class="contact-modal-close" aria-label="Close contact form" autofocus>Close</button>
+        </form>
+        <div class="hubspot-contact-form">
+            <p class="hubspot-form-status" role="status">
+                <span data-contact-loading>Loading contact form…</span>
+                <span class="hubspot-form-error" data-contact-error hidden>
+                    We could not load the contact form. Please email <a href="mailto:inf@t-nua.studio">inf@t-nua.studio</a>.
+                </span>
+            </p>
+            <div id="hubspot-contact-form" inert></div>
+        </div>
+    </dialog>
 
     <!-- Footer -->
     </main>
@@ -413,7 +462,6 @@
                 <span>T-NUA STUDIO</span>
             </div>                <div class="footer-links">
                     <a href="#projects">Projects</a>
-                    <a href="#gallery">Gallery</a>
                     <a href="#contact">Contact</a>
                 </div>
                 <div class="footer-social">

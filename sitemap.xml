@@ -18,15 +18,8 @@
   </url>
 
   <url>
-    <loc>https://t-nua.com/blog/blog-show-dont-tell.html</loc>
-    <lastmod>2026-02-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://t-nua.com/blog/show-dont-tell.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -47,21 +40,7 @@
   </url>
 
   <url>
-    <loc>https://t-nua.com/projects/project-cockaigne-example.html</loc>
-    <lastmod>2026-02-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
     <loc>https://t-nua.com/projects/project-diamond.html</loc>
-    <lastmod>2026-02-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://t-nua.com/projects/project-hot-wheels.html</loc>
     <lastmod>2026-02-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -103,15 +82,26 @@
   </url>
 
   <url>
-    <loc>https://t-nua.com/projects/project-yad-mordechai-interactive.html</loc>
+    <loc>https://t-nua.com/projects/project-yad-mordechai.html</loc>
     <lastmod>2026-02-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://t-nua.com/projects/project-yad-mordechai.html</loc>
-    <lastmod>2026-02-08</lastmod>
+    <loc>https://t-nua.com/projects/project-real-estate-mr.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://t-nua.com/projects/project-wishing-well.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://t-nua.com/projects/project-yad-mordechai-olive-oil.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

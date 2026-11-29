@@ -25,6 +25,11 @@
                     <span class="logo-text">T-NUA STUDIO</span>
                 </a>
             </div>
+            <button type="button" class="hamburger" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
             <ul class="nav-menu" id="primary-menu">
                 <li class="nav-item">
                     <a href="../index.html" class="nav-link">Home</a>
@@ -33,17 +38,12 @@
                     <a href="../index.html#projects" class="nav-link">Projects</a>
                 </li>
                 <li class="nav-item">
-                    <a href="../index.html#gallery" class="nav-link">Gallery</a>
+                    <a href="blog.html" class="nav-link">Blog</a>
                 </li>
                 <li class="nav-item">
                     <a href="../index.html#contact" class="nav-link">Contact</a>
                 </li>
             </ul>
-            <button type="button" class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
         </div>
     </nav>
     </header>
@@ -100,6 +100,17 @@
                 <p style="font-size: 1.1rem; color: #cccccc; line-height: 1.8;">
                     <strong style="color: #66FFE2;">Product Visualization:</strong> For industries like automotive or furniture design, VR helps customers see, customize, and interact with future products—enhancing the decision-making process.
                 </p>
+                <figure style="margin-top: 2rem;">
+                    <img src="../assets/previews/real-estate-mr-900.webp"
+                         srcset="../assets/previews/real-estate-mr-480.webp 480w, ../assets/previews/real-estate-mr-900.webp 900w, ../assets/previews/real-estate-mr-poster.webp 1440w"
+                         sizes="(max-width: 900px) calc(100vw - 40px), 860px"
+                         alt="A phone showing a 3D model of two towers over a real room"
+                         width="900" height="502" loading="lazy" decoding="async"
+                         style="display: block; width: 100%; height: auto; border-radius: 12px;">
+                    <figcaption style="margin-top: 0.5rem; color: #cccccc;">
+                        Explore a <a href="../projects/project-real-estate-mr.html" style="color: #66FFE2;">mixed reality real estate project</a> by T-NUA Studio.
+                    </figcaption>
+                </figure>
             </div>
 
             <!-- If You're a Big Company -->
@@ -120,9 +131,6 @@
                 <p style="font-size: 1.1rem; color: #cccccc; line-height: 1.8;">
                     It's easy to learn, and Twinmotion has a VR mode. Someone in your company can likely pick it up quickly and unlock these advantages.
                 </p>
-                <img src="https://media.licdn.com/dms/image/v2/D4E12AQHbTk1gINxHJQ/article-inline_image-shrink_1500_2232/article-inline_image-shrink_1500_2232/0/1734874143417?e=1773878400&v=beta&t=YdrcA17AToo7ZOLUrE8QA9vuy-JbYhBaNqDUyaTm1MA"
-                     alt="Twinmotion VR experience"
-                     style="width: 100%; border-radius: 12px; margin: 2rem 0;">
             </div>
 
             <!-- Who Can Use VR -->
@@ -181,7 +189,6 @@
                 </div>
                 <div class="footer-links">
                     <a href="../index.html#projects">Projects</a>
-                    <a href="../index.html#gallery">Gallery</a>
                     <a href="../index.html#contact">Contact</a>
                 </div>
                 <div class="footer-social">
@@ -210,16 +217,6 @@
     </footer>
 
     <script src="../js/script.js"></script>
-    <script>
-        function playVideo() {
-            alert('Video player would integrate here with your actual VR demo video');
-        }
-
-        // Mobile navigation for this page
-        document.querySelector('.hamburger').addEventListener('click', () => {
-            document.querySelector('.nav-menu').classList.toggle('active');
-        });
-    </script>
     <script src="../js/privacy.js"></script>
     <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/146755814.js"></script>
 </body>

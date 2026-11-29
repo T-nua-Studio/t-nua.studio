@@ -25,6 +25,11 @@
                     <span class="logo-text">T-NUA STUDIO</span>
                 </a>
             </div>
+            <button type="button" class="hamburger" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
             <ul class="nav-menu" id="primary-menu">
                 <li class="nav-item">
                     <a href="../index.html" class="nav-link">Home</a>
@@ -39,11 +44,6 @@
                     <a href="../index.html#contact" class="nav-link">Contact</a>
                 </li>
             </ul>
-            <button type="button" class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
         </div>
     </nav>
     </header>
@@ -67,7 +67,7 @@
     <!-- Project Overview -->
     <section class="section" style="padding: 6rem 0; background: #0A0A0A;">
         <div class="container">
-            <div class="content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem;">
+            <div class="cockaigne-overview">
                 <div>
                     <h2 style="font-family: 'Sora', sans-serif; font-size: 2.5rem; margin-bottom: 2rem; color: #66FFE2;">Conceptual Framework</h2>
                     <p style="font-size: 1.1rem; color: #cccccc; line-height: 1.8; margin-bottom: 2rem;">
@@ -95,28 +95,43 @@
                         </ul>
                     </div>
                 </div>
-                <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 20px;">
+                <div class="cockaigne-embed">
                     <iframe data-consent-src="https://player.vimeo.com/video/1047106309#t=4m10s"
                             title="Cockaigne"
-                            frameborder="0"
+                            width="640" height="360"
+                            loading="lazy"
                             allow="autoplay; fullscreen; picture-in-picture"
-                            allowfullscreen
-                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            allowfullscreen hidden></iframe>
                 </div>
             </div>
 
-            <!-- Artistic Vision (3-channel video row, fit 3 videos, no scroll, no crop) -->
-            <div class="vision-section" style="background: linear-gradient(135deg, #1A3F3F, #003C3C); padding: 4rem; border-radius: 20px; margin-bottom: 4rem;">
+            <!-- Artistic Vision -->
+            <div class="vision-section cockaigne-panel" style="background: linear-gradient(135deg, #1A3F3F, #003C3C); border-radius: 20px; margin-bottom: 4rem;">
                 <h2 style="font-family: 'Sora', sans-serif; font-size: 2.5rem; margin-bottom: 1.5rem; text-align: center; color: #ffffff;">Three-Channel Video Installation</h2>
                 <p style="font-size: 1.1rem; color: rgba(255,255,255,0.75); line-height: 1.8; text-align: center; max-width: 800px; margin: 0 auto 3rem;">
                     A single "world" unfolds across three screens. Each channel carries its own slice of the same terrain, while rhythm, motion, and spatial continuity stitch the piece into one navigable space rather than three separate videos.
                 </p>
-                <div style="display: flex; gap: 2rem; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
-                    <video src="../assets/videos/cockaigne/untitled_s1-1080p.mp4" autoplay loop muted playsinline controls poster="../assets/videos/cockaigne/cockaigne.webp" style="flex: 1 1 0; min-width: 0; max-width: 100%; height: auto; border-radius: 16px; background: #222; box-shadow: 0 4px 24px #0005;"></video>
-                    <video src="../assets/videos/cockaigne/untitled_s2-1080p.mp4" autoplay loop muted playsinline controls poster="../assets/videos/cockaigne/cockaigne.webp" style="flex: 1 1 0; min-width: 0; max-width: 100%; height: auto; border-radius: 16px; background: #222; box-shadow: 0 4px 24px #0005;"></video>
-                    <video src="../assets/videos/cockaigne/untitled_s3-1080p.mp4" autoplay loop muted playsinline controls poster="../assets/videos/cockaigne/cockaigne.webp" style="flex: 1 1 0; min-width: 0; max-width: 100%; height: auto; border-radius: 16px; background: #222; box-shadow: 0 4px 24px #0005;"></video>
+                <div class="cockaigne-channels">
+                    <video poster="../assets/previews/cockaigne-900.webp"
+                           width="450" height="800" loading="lazy" preload="none" loop muted playsinline controls
+                           aria-label="Cockaigne channel 1">
+                        <source src="../assets/videos/previews/cockaigne-channel-1.webm" type="video/webm">
+                        <source src="../assets/videos/cockaigne/untitled_s1-1080p.mp4" type="video/mp4">
+                    </video>
+                    <video poster="../assets/previews/cockaigne-900.webp"
+                           width="450" height="800" loading="lazy" preload="none" loop muted playsinline controls
+                           aria-label="Cockaigne channel 2">
+                        <source src="../assets/videos/previews/cockaigne-channel-2.webm" type="video/webm">
+                        <source src="../assets/videos/cockaigne/untitled_s2-1080p.mp4" type="video/mp4">
+                    </video>
+                    <video poster="../assets/previews/cockaigne-900.webp"
+                           width="450" height="800" loading="lazy" preload="none" loop muted playsinline controls
+                           aria-label="Cockaigne channel 3">
+                        <source src="../assets/videos/previews/cockaigne-channel-3.webm" type="video/webm">
+                        <source src="../assets/videos/cockaigne/untitled_s3-1080p.mp4" type="video/mp4">
+                    </video>
                 </div>
-                <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="cockaigne-details">
                     <div style="padding: 2rem; background: rgba(0,0,0,0.25); border-radius: 12px;">
                         <h3 style="color: #66FFE2; font-family: 'Sora', sans-serif; margin-bottom: 1rem;">Production Note</h3>
                         <p style="color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.8; margin: 0;">
@@ -137,7 +152,7 @@
             <!-- Technical Specifications -->
             <div class="tech-section" style="margin-bottom: 4rem;">
                 <h2 style="font-family: 'Sora', sans-serif; font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: linear-gradient(135deg, #ffffff, #66FFE2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Technical Specifications</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 3rem;">
                     <div class="service-card" style="text-align: center;">
                         <div style="font-size: 3rem; margin-bottom: 1.5rem;">📺</div>
                         <h3>Multi-Channel Display</h3>
@@ -152,9 +167,9 @@
             </div>
 
             <!-- Exhibition History -->
-            <div class="exhibition-section" style="background: linear-gradient(135deg, #1A3F3F, #003C3C); padding: 4rem; border-radius: 20px; margin-bottom: 4rem;">
+            <div class="exhibition-section cockaigne-panel" style="background: linear-gradient(135deg, #1A3F3F, #003C3C); border-radius: 20px; margin-bottom: 4rem;">
                 <h2 style="font-family: 'Sora', sans-serif; font-size: 2.5rem; margin-bottom: 3rem; text-align: center; color: #ffffff;">Exhibition History</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 3rem;">
                     <div style="text-align: center; padding: 2rem; background: rgba(0, 166, 126, 0.1); border-radius: 15px;">
                         <h3 style="color: #66FFE2; margin-bottom: 1rem; font-family: 'Sora', sans-serif;">Digital Arts Festival 2024</h3>
                         <p style="color: #cccccc;">Featured installation exploring digital narrative</p>

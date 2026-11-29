@@ -208,6 +208,10 @@
     bottom: 1rem;
 }
 
+.motion-toggle[hidden] {
+    display: none;
+}
+
 body:has(.cookie-banner:not([hidden])) .motion-toggle {
     bottom: 13rem;
 }
@@ -370,7 +374,6 @@ body:has(.cookie-banner:not([hidden])) .motion-toggle {
         transition-duration: 0.01ms !important;
     }
 
-    .hero-video,
     .floating-cube,
     .floating-sphere,
     .floating-pyramid,
