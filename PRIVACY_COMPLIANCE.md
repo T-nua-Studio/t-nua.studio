@@ -6,7 +6,7 @@ This document supports, but does not replace, legal review.
 
 | Activity | Data | Purpose / legal basis | Recipient / location | Default retention |
 | --- | --- | --- | --- | --- |
-| Contact enquiries | Name, email, project type, message; connection data when the form opens | Respond or take pre-contract steps; GDPR 6(1)(b) | HubSpot (form embed from the `eu1` region) and T-NUA email provider; confirm storage locations in the vendor register | 24 months after last meaningful interaction |
+| Contact enquiries | Name, email, phone number, company name, message; connection data when the form opens | Respond or take pre-contract steps; GDPR 6(1)(b) | HubSpot (form embed from the `eu1` region) and T-NUA email provider; confirm storage locations in the vendor register | 24 months after last meaningful interaction. Phone number: same period, use only to respond |
 | Hosting/security logs | IP, user agent, URL, timestamp | Security and availability; legitimate interests, 6(1)(f) | Hosting/security providers; confirm in vendor register | Shortest operational period, target 30–90 days |
 | Consent preference | Categories, policy version, date | Prove and honour choice; legal obligation/legitimate interests | User device only | Until cleared or replaced |
 | Google Analytics | Device, IP-derived region, pages and interactions | Audience measurement; consent, 6(1)(a) | Google; international safeguards to be documented | Configure the shortest useful GA retention |
