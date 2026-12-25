@@ -1,97 +1,76 @@
-# T-NUA Studio Portfolio Website
+# T-NUA Studio website
 
-A modern, responsive portfolio website for T-NUA Studio showcasing CGI, animation, and VR experiences.
+Portfolio website of T-NUA Studio: CGI, 3D animation, interactive and immersive experiences.
+Live site: <https://t-nua.com>
 
-## Features
+The site is static, multi-page HTML with vanilla CSS and JavaScript. There is no bundler, framework or shared layout: each page contains its own header and footer.
 
-- **Modern Design**: Clean, professional design with smooth animations
-- **Responsive**: Works perfectly on all devices and screen sizes
-- **Performance Optimized**: Fast loading with optimized assets
-- **SEO Ready**: Proper meta tags and semantic HTML structure
-- **GitHub Pages Ready**: Easy deployment to GitHub Pages
+## Structure
 
-## Sections
-
-- **Hero**: Eye-catching introduction with animated elements
-- **Featured Project**: Highlighted "Show. Don't Tell" project
-- **Services**: CGI Videos, Animation, and VR Experiences
-- **Projects**: Portfolio showcase with hover effects
-- **Gallery**: Visual portfolio grid
-- **Clients**: Trusted client logos
-- **Contact**: Contact form for new project inquiries
-
-## Technologies Used
-
-- HTML5
-- CSS3 (Grid, Flexbox, Animations)
-- Vanilla JavaScript
-- Google Fonts (Inter)
-
-## Setup for GitHub Pages
-
-1. Push this repository to GitHub
-2. Go to repository Settings
-3. Navigate to Pages section
-4. Select "Deploy from a branch"
-5. Choose "main" branch and "/ (root)" folder
-6. Your site will be available at `https://yourusername.github.io/repository-name`
-
-## Custom Domain Setup
-
-To use your custom domain (t-nua.studio):
-
-1. Create a `CNAME` file in the root directory with your domain
-2. Configure DNS settings with your domain provider:
-   - Add a CNAME record pointing to `yourusername.github.io`
-   - Or add A records pointing to GitHub Pages IPs
-
-## File Structure
-
-```
-├── index.html          # Main HTML file
-├── css/
-│   └── style.css      # Main stylesheet
-├── js/
-│   └── script.js      # JavaScript functionality
-├── assets/
-│   ├── logo.png       # Site logo
-│   └── clients/       # Client logos
-└── README.md          # This file
+```text
+index.html               Home: hero, services, projects, blog preview, clients, contact
+blog/                    Blog index and articles
+projects/                One case-study page per project
+privacy.html             Privacy policy
+cookies.html             Cookie policy
+accessibility.html       Accessibility statement
+css/style.css            Font declarations and base styles
+css/enhancements.css     Color variables, hero, cards, filters, blog and case-study styles
+css/compliance.css       Consent UI, legal pages, contact dialog, focus styles
+js/script.js             Navigation, project filter, background videos, contact dialog
+js/privacy.js            Consent, Google Analytics, HubSpot tracking, external media
+assets/fonts/            Self-hosted Inter, Sora and Space Grotesk with their OFL licences
+assets/previews/         Project thumbnails (480 and 900 px wide) and posters
+assets/videos/           Project videos
+assets/videos/previews/  Short background videos and their posters
+scripts/                 Repository checks
+sitemap.xml, robots.txt  Search engine files, edited by hand
+CNAME, .nojekyll         GitHub Pages configuration
 ```
 
-## Customization
+`js/gallery-organizer.js` and `js/generate-gallery.js` belong to the removed gallery section. No page loads them.
 
-### Adding Projects
-Edit the projects section in `index.html` and add corresponding images to the assets folder.
+## Local development
 
-### Updating Client Logos
-Add client logos to `assets/clients/` and update the HTML accordingly.
+```powershell
+npm install
+npm start
+```
 
-### Modifying Colors
-The color scheme uses CSS custom properties. Main colors:
-- Primary gradient: `#ff6b6b` to `#4ecdc4`
-- Background: `#0a0a0a`
-- Text: `#ffffff`
+`npm start` serves the site at <http://localhost:3000>. Use a server instead of opening the HTML files directly, because some features need HTTP.
 
-### Adding Content
-- Replace placeholder content in `index.html`
-- Add actual project images and videos
-- Update contact form action for form processing
+## Checks
 
-## Performance Tips
+```powershell
+npm run build
+npm run check:language
+```
 
-- Optimize images (use WebP format when possible)
-- Add lazy loading for images below the fold
-- Consider implementing a CDN for assets
-- Enable compression in your hosting environment
+- `build` only prints a message. The site has no build step.
+- `check:language` fails when HTML, CSS or JavaScript contains non-Latin text. All public copy must be in English.
 
-## Browser Support
+## Third-party services
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+| Service | Use | When it loads |
+| --- | --- | --- |
+| HubSpot tracking code | Visit analytics | After the visitor allows Analytics |
+| HubSpot Forms | Contact form | When the visitor opens the contact dialog |
+| Google Analytics | Visit analytics | After the visitor allows Analytics |
+| YouTube, Vimeo | Embedded videos | After the visitor allows External media |
+
+Fonts come from `assets/fonts/`. The site does not use Google Fonts servers.
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md): rules for changing the site
+- [design.md](design.md): design system
+- [PROJECT_PORTFOLIO_GUIDE.md](PROJECT_PORTFOLIO_GUIDE.md): how to add a project
+- [DEPLOYMENT.md](DEPLOYMENT.md): how to publish
+- [CONTACT_FORM_SETUP.md](CONTACT_FORM_SETUP.md): how the contact form works
+- [PRIVACY_COMPLIANCE.md](PRIVACY_COMPLIANCE.md): privacy operations
+- [SEO_GROWTH_PLAN.md](SEO_GROWTH_PLAN.md): SEO plan
+- [CLOUDFLARE_MIGRATION_PLAN.md](CLOUDFLARE_MIGRATION_PLAN.md): postponed hosting migration
 
 ## License
 
-© 2024 T-NUA Studio. All Rights Reserved.
+© T-NUA Studio. All rights reserved. The fonts in `assets/fonts/` use the SIL Open Font License 1.1.

@@ -1,116 +1,65 @@
-# Deployment Guide for T-NUA Studio Website
+# Deployment
 
-## Step 1: Create GitHub Repository
+## Current setup
 
-1. Go to [GitHub.com](https://github.com) and create a new repository
-2. Name it something like `tnua-studio-website` or `portfolio`
-3. Make it public (required for free GitHub Pages)
-4. Don't initialize with README (we already have one)
+| Item | Value |
+| --- | --- |
+| Hosting | GitHub Pages |
+| Repository | `T-nua-Studio/www.t-nua.studio` |
+| Published branch | `main`, repository root |
+| Domain | `t-nua.com`, set in `CNAME` |
+| `www.t-nua.com` | Redirects to `t-nua.com` |
+| Jekyll | Disabled by `.nojekyll` |
 
-## Step 2: Push Your Code to GitHub
+Every push to `main` publishes the site. GitHub Pages serves the whole repository, so every committed file has a public URL. This includes documents that no page links to.
 
-Run these commands in your terminal:
+## Publish a change
 
-```powershell
-# Add all files to git
-git add .
+1. Check the site locally with `npm start`.
+2. Run the checks:
 
-# Make your first commit
-git commit -m "Initial commit: T-NUA Studio website"
+   ```powershell
+   npm run check:language
+   ```
 
-# Add your GitHub repository as origin (replace with your actual GitHub URL)
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
+3. Review the changed files:
 
-# Push to GitHub
-git push -u origin main
-```
+   ```powershell
+   git status
+   ```
 
-## Step 3: Enable GitHub Pages
+4. Stage only the files that belong to the change. Replace the paths with your own:
 
-1. Go to your repository on GitHub
-2. Click on "Settings" tab
-3. Scroll down to "Pages" in the left sidebar
-4. Under "Source", select "Deploy from a branch"
-5. Choose "main" branch and "/ (root)" folder
-6. Click "Save"
+   ```powershell
+   git add index.html css/style.css
+   ```
 
-Your site will be available at: `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY_NAME`
+5. Commit and push:
 
-## Step 4: Configure Custom Domain (Optional)
+   ```powershell
+   git commit -m "Describe the change"
+   ```
 
-Since you want to use `www.t-nua.studio`:
+   ```powershell
+   git push origin main
+   ```
 
-### In GitHub:
-1. In Pages settings, add `www.t-nua.studio` in the "Custom domain" field
-2. Enable "Enforce HTTPS"
+6. Wait for the Pages build in the **Actions** tab, then check <https://t-nua.com>.
 
-### With Your Domain Provider:
-Add these DNS records:
+### About `npm run deploy`
 
-**Option A: CNAME Record (Recommended)**
-- Type: CNAME
-- Name: www
-- Value: YOUR_USERNAME.github.io
+`npm run deploy` runs `git add .`, commits with the message "Deploy website" and pushes to `main`. It publishes **every** untracked and changed file, including unfinished pages. Use it only when `git status` shows nothing else. `npm run deploy:safe` shows the status and pauses first.
 
-**Option B: A Records**
-- Type: A
-- Name: @
-- Value: 185.199.108.153
-- Repeat for: 185.199.109.153, 185.199.110.153, 185.199.111.153
+## When you add or remove a page
 
-**For www subdomain:**
-- Type: CNAME
-- Name: www
-- Value: YOUR_USERNAME.github.io
-
-## Step 5: Verify Deployment
-
-1. Wait 5-10 minutes for DNS propagation
-2. Visit your website at your custom domain
-3. Check that HTTPS is working
-
-## Updating Your Website
-
-To make changes:
-
-1. Edit your files locally
-2. Test locally by opening `index.html` in your browser
-3. Commit and push changes:
-
-```powershell
-git add .
-git commit -m "Update: describe your changes"
-git push
-```
-
-GitHub Pages will automatically rebuild and deploy your changes.
+- Update `sitemap.xml`.
+- Update links that point to the page.
+- Follow the page checklist in [AGENTS.md](AGENTS.md).
 
 ## Troubleshooting
 
-### Common Issues:
+- **A build was cancelled:** several pushes in a short time cancel each other. Wait for the last build.
+- **The old version is still visible:** wait a few minutes and reload without the cache.
+- **The domain stopped working:** check that `CNAME` contains `t-nua.com`, then check the custom domain in **Settings → Pages** and the DNS records.
 
-1. **Site not loading**: Check if GitHub Pages is enabled and the source branch is correct
-2. **Custom domain not working**: Verify DNS records and wait for propagation (up to 24 hours)
-3. **HTTPS certificate issues**: Make sure "Enforce HTTPS" is enabled in GitHub Pages settings
-
-### DNS Verification:
-Use online tools like `whatsmydns.net` to check if your DNS records are propagated worldwide.
-
-## Performance Optimization
-
-After deployment, consider:
-
-1. **Optimize images**: Use tools like TinyPNG or convert to WebP format
-2. **Add analytics**: Google Analytics or similar
-3. **SEO optimization**: Add meta descriptions, structured data
-4. **Add sitemap.xml** for better search engine indexing
-
-## Next Steps
-
-1. Replace placeholder content with your actual projects
-2. Add real client logos to `assets/clients/`
-3. Integrate with a contact form service like Formspree or Netlify Forms
-4. Add your actual project images and videos
-5. Consider adding a blog section for SEO
-
-Your modern portfolio website is now ready to replace your WordPress site!
+GitHub limits a single file to 100 MB. The largest project video is about 77 MB, see [CLOUDFLARE_MIGRATION_PLAN.md](CLOUDFLARE_MIGRATION_PLAN.md).

@@ -5,6 +5,7 @@
     const CONSENT_VERSION = '2026-11-29';
     const GA_ID = 'G-T91GMBJ81G';
     const GA_DISABLE_KEY = 'ga-disable-' + GA_ID;
+    const HUBSPOT_SCRIPT_SRC = 'https://js-eu1.hs-scripts.com/146755814.js';
     const ANALYTICS_COOKIES = new Set(['_ga', '_gid', '_gat', '__hstc', 'hubspotutk', '__hssc', '__hssrc']);
     const SITE_ROOT = new URL('../', document.currentScript.src);
     const consentStorage = getConsentStorage();
@@ -15,10 +16,9 @@
         return new URL(path.replace(/^\//, ''), SITE_ROOT).href;
     }
 
-    // Set both trackers' initial state before the HubSpot loader can run.
+    // Neither tracker script loads before the visitor allows Analytics.
     window[GA_DISABLE_KEY] = consent?.analytics !== true;
     window.disableHubSpotCookieBanner = true;
-    setHubSpotTracking(consent?.analytics === true);
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -76,6 +76,14 @@
         document.head.appendChild(script);
         window.gtag('js', new Date());
         window.gtag('config', GA_ID, { anonymize_ip: true });
+
+        // The queued consent state applies when the script runs, which then records the page view itself.
+        setHubSpotTracking(true);
+        const hubSpotScript = document.createElement('script');
+        hubSpotScript.id = 'hs-script-loader';
+        hubSpotScript.async = true;
+        hubSpotScript.src = HUBSPOT_SCRIPT_SRC;
+        document.head.appendChild(hubSpotScript);
     }
 
     function loadExternalMedia() {
@@ -105,7 +113,7 @@
         const analyticsChanged = analytics !== (consent?.analytics === true);
         consent = nextConsent;
         window[GA_DISABLE_KEY] = !analytics;
-        if (analyticsChanged) {
+        if (analyticsLoaded && analyticsChanged) {
             setHubSpotTracking(analytics);
             if (analytics) window._hsq.push(['trackPageView']);
         }

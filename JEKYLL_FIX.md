@@ -1,3 +1,7 @@
+> **Outdated: do not follow these steps.** This is a historical note from August 2025, when the site used the `t-nua.studio` domain.
+> The site now runs on `t-nua.com`. Some commands below remove `CNAME` or change DNS and can take the live site down.
+> Current instructions: [DEPLOYMENT.md](DEPLOYMENT.md).
+
 # GitHub Pages Fix: Jekyll Disabled
 
 ## Problem Fixed

@@ -1,3 +1,6 @@
+> **Outdated.** This is a historical report about the first version of the projects section. The project list, tags and markup have changed since then.
+> Current instructions: [PROJECT_PORTFOLIO_GUIDE.md](PROJECT_PORTFOLIO_GUIDE.md).
+
 # Projects & Gallery Restructure - Complete
 
 ## What Was Done

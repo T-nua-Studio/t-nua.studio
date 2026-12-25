@@ -11,14 +11,20 @@ Operational Notes
 - Exceptions: filenames, asset paths, and proper nouns (brand names) may contain non-Latin characters.
 
 Tagging Instructions
-- Place third-party tracking tags (for example the Google tag / gtag.js snippet) immediately after the opening <head> tag in every HTML page.
-- Do not add more than one instance of the same tracking tag to a single page.
-- Use the exact vendor-provided snippet and only replace the tracking ID when explicitly instructed.
-- Avoid duplicating tag snippets across includes/partials; centralize or de-duplicate so each page has a single insertion point.
+- Do not paste the Google tag (gtag.js) or the HubSpot Tracking Code into HTML pages. `js/privacy.js` holds both IDs and loads both services only after the visitor allows Analytics.
+- Every page loads `js/privacy.js` exactly once.
+- Do not add other analytics or media services that bypass `js/privacy.js` and the consent dialog.
+- Replace a tracking ID only when explicitly instructed.
 - Keep tag scripts and inline strings in English and follow the repository language policy.
-- Verify after insertion by searching for the tracking ID and confirming a single occurrence per file.
 
 Verification (PowerShell)
+
+This command must return nothing, because tracking tags must not be in HTML:
 ```powershell
-Get-ChildItem -Recurse -Filter *.html | Select-String -Pattern 'G-T91GMBJ81G' | Select-Object Path -Unique
+Get-ChildItem -Path *.html, blog/*.html, projects/*.html | Select-String -Pattern 'G-T91GMBJ81G|googletagmanager|hs-script'
+```
+
+This command lists pages that do not load `js/privacy.js` exactly once. It must return nothing:
+```powershell
+Get-ChildItem -Path *.html, blog/*.html, projects/*.html | Where-Object { @(Select-String -Path $_ -Pattern 'js/privacy.js"').Count -ne 1 }
 ```

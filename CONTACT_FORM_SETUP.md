@@ -1,68 +1,33 @@
-# Contact Form Integration Options
+# Contact form
 
-## Option 1: Formspree (Recommended - Free)
+The contact form is a HubSpot form in a dialog on the home page. HubSpot owns the fields, validation, submission and notifications. The site has no backend and no `<form>` code for enquiries.
 
-1. Go to [Formspree.io](https://formspree.io)
-2. Sign up for a free account
-3. Create a new form
-4. Copy your form endpoint URL
-5. Update the form action in `index.html`:
+## How it works
 
-```html
-<form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-    <input type="hidden" name="_subject" value="New contact from T-NUA Studio website">
-    <input type="hidden" name="_next" value="https://www.t-nua.studio/thank-you.html">
-    <!-- rest of your form fields -->
-</form>
-```
+1. The visitor clicks **Send Message** in the contact section of `index.html`.
+2. `js/script.js` opens the `#contact-dialog` dialog and loads the HubSpot embed script. Before this click, the page does not load the form.
+3. The dialog shows "Loading contact form…" until HubSpot reports that the form is ready.
+4. If the script fails or the form is not ready after 15 seconds, the dialog shows the email address `inf@t-nua.studio` instead.
 
-## Option 2: Netlify Forms (If hosting on Netlify)
+## Settings
 
-Add `netlify` attribute to your form:
+| Setting | Value | Location |
+| --- | --- | --- |
+| Portal ID | `146755814` | `js/script.js` |
+| Region | `eu1` | `js/script.js` |
+| Form ID | `10e6f99d-19ac-4544-900b-5d2edc31ce70` | `HUBSPOT_FORM_ID` in `js/script.js` |
+| Embed script | `https://js-eu1.hsforms.net/forms/embed/146755814.js` | `HUBSPOT_SCRIPT_SRC` in `js/script.js` |
 
-```html
-<form class="contact-form" netlify>
-    <input type="hidden" name="form-name" value="contact">
-    <!-- rest of your form fields -->
-</form>
-```
+## Common changes
 
-## Option 3: EmailJS (Client-side)
+- **Fields, texts, notifications or recipients:** edit the form in HubSpot. The site needs no change.
+- **Another form:** replace `HUBSPOT_FORM_ID` in `js/script.js`.
+- **Fallback email address:** edit the `data-contact-error` text in `index.html`.
+- **New personal data in the form:** update `privacy.html` and [PRIVACY_COMPLIANCE.md](PRIVACY_COMPLIANCE.md).
 
-1. Sign up at [EmailJS.com](https://www.emailjs.com/)
-2. Add their JavaScript library
-3. Configure email templates
-4. Update the JavaScript to use EmailJS API
+## Check after a change
 
-## Option 4: Custom Backend
-
-For more control, you can create a simple backend using:
-- Node.js + Express
-- Python + Flask
-- PHP
-- Serverless functions (Vercel, Netlify Functions)
-
-## Recommended: Formspree Setup
-
-Here's the updated form code for Formspree:
-
-```html
-<form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-    <input type="hidden" name="_subject" value="New inquiry from T-NUA Studio">
-    <div class="form-group">
-        <input type="text" name="name" placeholder="Your Name" required>
-    </div>
-    <div class="form-group">
-        <input type="email" name="email" placeholder="Your Email" required>
-    </div>
-    <div class="form-group">
-        <input type="text" name="project_type" placeholder="Project Type">
-    </div>
-    <div class="form-group">
-        <textarea name="message" placeholder="Tell us about your project" required></textarea>
-    </div>
-    <button type="submit" class="btn btn-primary">Send Message</button>
-</form>
-```
-
-This will send emails directly to your inbox without any backend setup!
+1. Open the home page through a local server.
+2. Open the form and check that it loads and that the dialog closes with the button and with Escape.
+3. Block `js-eu1.hsforms.net` in DevTools, reload and open the form. The fallback email address must appear.
+4. Send a test enquiry and confirm that it arrives in HubSpot.
