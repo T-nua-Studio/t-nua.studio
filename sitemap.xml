@@ -26,6 +26,13 @@
 
   <!-- Project Pages -->
   <url>
+    <loc>https://t-nua.com/projects/project-endocure.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://t-nua.com/projects/cockaigne.html</loc>
     <lastmod>2026-02-08</lastmod>
     <changefreq>monthly</changefreq>
