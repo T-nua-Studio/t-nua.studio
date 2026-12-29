@@ -1,6 +1,6 @@
 # T-NUA Studio website
 
-Portfolio website of T-NUA Studio: CGI, 3D animation, interactive and immersive experiences.
+Portfolio website of T-NUA Studio: 3D animation, interactive and immersive experiences.
 Live site: <https://t-nua.com>
 
 The site is static, multi-page HTML with vanilla CSS and JavaScript. There is no bundler, framework or shared layout: each page contains its own header and footer.
